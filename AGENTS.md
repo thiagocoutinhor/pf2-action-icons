@@ -1,0 +1,30 @@
+# AGENTS.md
+
+Obsidian plugin (TypeScript) that replaces inline code such as `pf2:2` with Pathfinder 2E action glyphs, in reading view and live preview.
+
+## Commands
+
+- `npm install` — no `node_modules` is committed.
+- `npm run build` — `tsc -noEmit -skipLibCheck` then esbuild production build. Emits `main.js` and `styles.css` at the repo root.
+- `npm run dev` — esbuild watch mode. Writes to `OUTDIR` from a local `.env` (dotenv); there is no default, so dev mode fails without it. Point it at `<vault>/.obsidian/plugins/pf2-action-icons`.
+- No tests and no lint script. The only automated check is the build; verify behavior manually in a vault.
+
+## Architecture
+
+Two independent render paths that must stay in sync:
+
+- `src/main.ts` — plugin entry, `ACTION_STRINGS` glyph map, `actionReplacements()` (builds regexes from user settings), reading-view `registerMarkdownPostProcessor`.
+- `src/live-preview.ts` — CodeMirror `ViewPlugin` that replaces `inline-code` syntax nodes. Only runs when `editorLivePreviewField` is true and the cursor is outside the node.
+- `src/settings.ts` — settings tab, `DEFAULT_SETTINGS` (`1`/`2`/`3`/`0`/`r`).
+
+Both paths call `plugin.actionReplacements()`, so matching behavior changes belong there. Saving settings calls `updateExtensions()`, which re-registers the editor extension so live preview picks up new strings.
+
+## Gotchas
+
+- Settings values are interpolated into `new RegExp(...)` without escaping; a value containing regex characters breaks matching.
+- `src/styles.css` is a build entry point and contains the Pathfinder font as a huge base64 data URI. Do not reformat that line or "clean up" the file.
+- `main.js` and `styles.css` at the root are generated and gitignored; never edit or commit them.
+- `obsidian`, `electron`, and `@codemirror/*` are esbuild externals supplied by the app, not bundled.
+- Toolchain is intentionally old and pinned (TypeScript 4.7.4, esbuild 0.17.3, `@types/node` 16). Match it instead of upgrading.
+- Versioning is automated: release-please on pushes to `main` updates `package.json`, `manifest.json`, and `CHANGELOG.md`; the `npm version` script runs `version-bump.mjs` for `manifest.json` and `versions.json`. Do not hand-bump versions. The release workflow uploads `main.js`, `manifest.json`, and `styles.css`, so the build must produce all three.
+- `README.md` is the user-facing syntax reference; update it when the code-block syntax or defaults change.
