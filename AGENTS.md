@@ -26,5 +26,5 @@ Both paths call `plugin.actionReplacements()`, so matching behavior changes belo
 - `main.js` and `styles.css` at the root are generated and gitignored; never edit or commit them.
 - `obsidian`, `electron`, and `@codemirror/*` are esbuild externals supplied by the app, not bundled.
 - Toolchain is intentionally old and pinned (TypeScript 4.7.4, esbuild 0.17.3, `@types/node` 16). Match it instead of upgrading.
-- Versioning is automated: release-please on pushes to `main` updates `package.json`, `manifest.json`, and `CHANGELOG.md`; the `npm version` script runs `version-bump.mjs` for `manifest.json` and `versions.json`. Do not hand-bump versions. The release workflow uploads `main.js`, `manifest.json`, and `styles.css`, so the build must produce all three.
+- Versioning is automated: release-please on pushes to `main` updates `package.json`, `manifest.json`, and `CHANGELOG.md`. `versions.json` is edited by hand; CI fails when it lacks the current `package.json` version. Do not hand-bump versions. The release workflow uploads `main.js`, `manifest.json`, and `styles.css`, so the build must produce all three.
 - `README.md` is the user-facing syntax reference; update it when the code-block syntax or defaults change.

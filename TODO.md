@@ -21,17 +21,17 @@ Ordem: Must fix → Should fix → Nice to have.
   - [x] Retornar cedo se `!update.docChanged && !update.viewportChanged && !update.selectionSet`.
   - [x] Manter o `DecorationSet` anterior nesse caso.
 
-- [ ] **4. Implementar `eq()` no widget** — `src/live-preview.ts:15-27`
-  - [ ] Adicionar `eq(other) { return other.actionText === this.actionText }`.
+- [x] **4. Implementar `eq()` no widget** — `src/live-preview.ts:15-27`
+  - [x] Adicionar `eq(other) { return other.actionText === this.actionText }`.
 
-- [ ] **5. CI: build em PR e release com assets garantidos** — `.github/workflows/release-please.yaml:17-51`
-  - [ ] Adicionar job de build em `pull_request` e push (`npm ci && npm run build`).
-  - [ ] Trocar `npm install` por `npm ci` no `package-build`.
-  - [ ] Atualizar `release-please-action@v3` para `v4`.
+- [x] **5. CI: build em PR e release com assets garantidos** — `.github/workflows/release-please.yaml:17-51`
+  - [x] Adicionar job de build em `pull_request` e push (`npm ci && npm run build`) — workflow novo `.github/workflows/build.yaml`.
+  - [x] Trocar `npm install` por `npm ci` no `package-build`.
+  - [x] Atualizar `release-please-action@v3` para `v4` (`googleapis/release-please-action@v4`).
 
-- [ ] **6. Corrigir metadados de versão** — `versions.json:1-4`, `package.json:9`, `version-bump.mjs`
-  - [ ] Preencher 1.0.0–1.1.5 (todos `0.15.0`) em `versions.json`.
-  - [ ] Rodar `node version-bump.mjs` no fluxo de release **ou** remover o script morto e manter o arquivo à mão.
+- [x] **6. Corrigir metadados de versão** — `versions.json:1-4`, `package.json:9`, `version-bump.mjs`
+  - [x] Preencher 1.0.0–1.1.5 (todos `0.15.0`) em `versions.json`.
+  - [x] Rodar `node version-bump.mjs` no fluxo de release **ou** remover o script morto e manter o arquivo à mão. → script removido; o build no CI falha se `versions.json` não tiver a versão atual.
 
 - [ ] **7. Testar a lógica de matching compartilhada** — `src/main.ts:25-33`, `src/live-preview.ts:51-75`
   - [ ] Extrair `buildActionReplacements(settings)` puro.

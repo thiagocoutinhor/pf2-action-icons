@@ -17,6 +17,10 @@ class Pf2ActionWidget extends WidgetType {
         public actionText: string
     ) { super() }
 
+    eq(other: Pf2ActionWidget): boolean {
+        return other.actionText === this.actionText
+    }
+
     toDOM(view: EditorView): HTMLElement {
         const span = document.createElement('span')
         span.innerText = this.actionText
