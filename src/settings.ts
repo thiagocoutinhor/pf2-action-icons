@@ -1,6 +1,6 @@
 import { App, Setting, PluginSettingTab} from 'obsidian'
 import type Pf2Actions from './main'
-import { ACTION_STRINGS, DEFAULT_SETTINGS, Pf2ActionsSettings } from './constants'
+import { ACTION_SVGS, DEFAULT_SETTINGS, Pf2ActionsSettings } from './constants'
 
 export type { Pf2ActionsSettings }
 export { DEFAULT_SETTINGS }
@@ -23,18 +23,19 @@ export default class Pf2ActionsSettingsTab extends PluginSettingTab {
 			.setDesc('The text used to identify each action.')
 
 		const rows: { key: keyof Pf2ActionsSettings; glyph: string; label: string; field: keyof Pf2ActionsSettings }[] = [
-			{ key: 'oneActionString', glyph: ACTION_STRINGS.one, label: ' One action', field: 'oneActionString' },
-			{ key: 'twoActionString', glyph: ACTION_STRINGS.two, label: ' Two actions', field: 'twoActionString' },
-			{ key: 'threeActionString', glyph: ACTION_STRINGS.three, label: ' Three actions', field: 'threeActionString' },
-			{ key: 'freeActionString', glyph: ACTION_STRINGS.free, label: ' Free action', field: 'freeActionString' },
-			{ key: 'reactionActionString', glyph: ACTION_STRINGS.reaction, label: ' Reaction', field: 'reactionActionString' },
+			{ key: 'oneActionString', glyph: ACTION_SVGS.one, label: ' One action', field: 'oneActionString' },
+			{ key: 'twoActionString', glyph: ACTION_SVGS.two, label: ' Two actions', field: 'twoActionString' },
+			{ key: 'threeActionString', glyph: ACTION_SVGS.three, label: ' Three actions', field: 'threeActionString' },
+			{ key: 'freeActionString', glyph: ACTION_SVGS.free, label: ' Free action', field: 'freeActionString' },
+			{ key: 'reactionActionString', glyph: ACTION_SVGS.reaction, label: ' Reaction', field: 'reactionActionString' },
 		]
 
 		for (const row of rows) {
 			new Setting(root)
 				.setName(
 					createFragment(e => {
-						e.createSpan({ text: row.glyph, cls: 'pf2-actions'})
+						const glyph = e.createSpan({ cls: 'pf2-actions' })
+						glyph.innerHTML = row.glyph
 						e.createSpan({ text: row.label })
 					})
 				)

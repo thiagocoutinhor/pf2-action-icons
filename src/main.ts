@@ -85,7 +85,8 @@ class ActionMarkdownRenderChild extends MarkdownRenderChild {
 	}
 
 	onload(): void {
-		const action = this.containerEl.createSpan({ text: this.actionText, cls: PF2_CLASS, attr: { 'aria-label': this.actionLabel } })
+		const action = this.containerEl.createSpan({ cls: PF2_CLASS, attr: { 'aria-label': this.actionLabel } })
+		action.innerHTML = this.actionText
 		this.containerEl.replaceWith(action)
 	}
 }

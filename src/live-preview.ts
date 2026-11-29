@@ -25,7 +25,7 @@ class Pf2ActionWidget extends WidgetType {
 
     toDOM(view: EditorView): HTMLElement {
         const span = document.createElement('span')
-        span.innerText = this.actionText
+        span.innerHTML = this.actionText
         span.classList.add(PF2_CLASS)
         span.setAttribute('aria-label', this.actionLabel)
         return span
