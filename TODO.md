@@ -10,10 +10,10 @@ Ordem: Must fix → Should fix → Nice to have.
   - [x] Remover a flag `g` (não é usada com `.match`).
   - [x] Conferir que `(`, `.`, `1|r` e `"2 "` não quebram nem casam errado.
 
-- [ ] **2. Evitar gravação e reconfiguração a cada tecla nas configurações** — `src/settings.ts:48,64,80,96,112` → `src/main.ts:57-65`
-  - [ ] Adicionar debounce (~500 ms) em `saveSettings` ou salvar no blur.
-  - [ ] Garantir uma única chamada de `updateOptions()` por valor final.
-  - [ ] Testar digitação rápida e recarregar o plugin para confirmar o valor persistido.
+- [x] **2. Evitar gravação e reconfiguração a cada tecla nas configurações** — `src/settings.ts:48,64,80,96,112` → `src/main.ts:57-65`
+  - [x] Adicionar debounce (~500 ms) em `saveSettings` ou salvar no blur.
+  - [x] Garantir uma única chamada de `updateOptions()` por valor final.
+  - [ ] Testar digitação rápida e recarregar o plugin para confirmar o valor persistido. *(manual, dentro do Obsidian)*
 
 ## Should fix
 

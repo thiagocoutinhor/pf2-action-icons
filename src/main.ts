@@ -18,18 +18,21 @@ export const ACTION_STRINGS = {
 	free: '⭓'
 }
 
+const escapeRegExp = (value: string) => value.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 export default class Pf2Actions extends Plugin {
 	settings: Pf2ActionsSettings;
 	private editorExtensions: Extension[] = []
+	private saveTimer: number | null = null
 
 	actionReplacements() {
 		const trigger = TRIGGER_WORD
 		return [
-			{ regex: new RegExp(`^\\s*${trigger}:\\s*${this.settings.freeActionString}\\s*$`, 'ig'), actionText: ACTION_STRINGS.free },
-			{ regex: new RegExp(`^\\s*${trigger}:\\s*${this.settings.oneActionString}\\s*$`, 'ig'), actionText: ACTION_STRINGS.one },
-			{ regex: new RegExp(`^\\s*${trigger}:\\s*${this.settings.twoActionString}\\s*$`, 'ig'), actionText: ACTION_STRINGS.two },
-			{ regex: new RegExp(`^\\s*${trigger}:\\s*${this.settings.threeActionString}\\s*$`, 'ig'), actionText: ACTION_STRINGS.three },
-			{ regex: new RegExp(`^\\s*${trigger}:\\s*${this.settings.reactionActionString}\\s*$`, 'ig'), actionText: ACTION_STRINGS.reaction },
+			{ regex: new RegExp(`^\\s*${trigger}:\\s*${escapeRegExp(this.settings.freeActionString)}\\s*$`, 'i'), actionText: ACTION_STRINGS.free },
+			{ regex: new RegExp(`^\\s*${trigger}:\\s*${escapeRegExp(this.settings.oneActionString)}\\s*$`, 'i'), actionText: ACTION_STRINGS.one },
+			{ regex: new RegExp(`^\\s*${trigger}:\\s*${escapeRegExp(this.settings.twoActionString)}\\s*$`, 'i'), actionText: ACTION_STRINGS.two },
+			{ regex: new RegExp(`^\\s*${trigger}:\\s*${escapeRegExp(this.settings.threeActionString)}\\s*$`, 'i'), actionText: ACTION_STRINGS.three },
+			{ regex: new RegExp(`^\\s*${trigger}:\\s*${escapeRegExp(this.settings.reactionActionString)}\\s*$`, 'i'), actionText: ACTION_STRINGS.reaction },
 		]
 	}
 
@@ -61,8 +64,18 @@ export default class Pf2Actions extends Plugin {
 	}
 
 	async saveSettings() {
-		await this.saveData(this.settings)
-		this.updateExtensions()
+		if (this.saveTimer !== null) window.clearTimeout(this.saveTimer)
+		this.saveTimer = window.setTimeout(() => {
+			this.saveTimer = null
+			void this.saveData(this.settings)
+			this.updateExtensions()
+		}, 500)
+	}
+
+	onunload() {
+		if (this.saveTimer === null) return
+		window.clearTimeout(this.saveTimer)
+		void this.saveData(this.settings)
 	}
 
 	async markdownPostProcessor(element: HTMLElement, context: MarkdownPostProcessorContext): Promise<any> {
