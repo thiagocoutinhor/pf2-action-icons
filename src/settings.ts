@@ -28,6 +28,7 @@ export default class Pf2ActionsSettingsTab extends PluginSettingTab {
 			{ key: 'threeActionString', glyph: ACTION_SVGS.three, label: ' Three actions', field: 'threeActionString' },
 			{ key: 'freeActionString', glyph: ACTION_SVGS.free, label: ' Free action', field: 'freeActionString' },
 			{ key: 'reactionActionString', glyph: ACTION_SVGS.reaction, label: ' Reaction', field: 'reactionActionString' },
+			{ key: 'passiveActionString', glyph: ACTION_SVGS.passive, label: ' Passive', field: 'passiveActionString' },
 		]
 
 		for (const row of rows) {

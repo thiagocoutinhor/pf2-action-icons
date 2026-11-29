@@ -6,12 +6,13 @@ Injection of the Pathfinder 2E icons for Action, Double Action, Triple Action, F
 
 Place a code block with the type of action that you want (eg. \`pf2:2\` for a Double Action) and it will be replaced by the icon in view and live preview.
 
-| Code    | Action        |
-| ------- | ------------- |
+| Code      | Action        |
+| --------- | ------------- |
 | \`pf2:1\` | Action        |
 | \`pf2:2\` | Two actions   |
 | \`pf2:3\` | Three actions |
 | \`pf2:0\` | Free action   |
+| \`pf2:p\` | Passive       |
 | \`pf2:r\` | Reaction      |
 
 ## Fantasy Statblocks
