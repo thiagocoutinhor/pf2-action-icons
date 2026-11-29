@@ -35,6 +35,8 @@ export function pf2ActionsLivePlugin(plugin: Pf2Actions) {
             }
 
             update(update: ViewUpdate): void {
+                const modeChanged = update.startState.field(editorLivePreviewField) !== update.state.field(editorLivePreviewField)
+                if (!update.docChanged && !update.viewportChanged && !update.selectionSet && !modeChanged) return
                 this.decorations = this.buildDecorations(update.view)
             }
 

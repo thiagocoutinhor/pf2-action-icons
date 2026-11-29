@@ -17,9 +17,9 @@ Ordem: Must fix → Should fix → Nice to have.
 
 ## Should fix
 
-- [ ] **3. Só reconstruir decorações do live preview quando necessário** — `src/live-preview.ts:37-39`
-  - [ ] Retornar cedo se `!update.docChanged && !update.viewportChanged && !update.selectionSet`.
-  - [ ] Manter o `DecorationSet` anterior nesse caso.
+- [x] **3. Só reconstruir decorações do live preview quando necessário** — `src/live-preview.ts:37-39`
+  - [x] Retornar cedo se `!update.docChanged && !update.viewportChanged && !update.selectionSet`.
+  - [x] Manter o `DecorationSet` anterior nesse caso.
 
 - [ ] **4. Implementar `eq()` no widget** — `src/live-preview.ts:15-27`
   - [ ] Adicionar `eq(other) { return other.actionText === this.actionText }`.
