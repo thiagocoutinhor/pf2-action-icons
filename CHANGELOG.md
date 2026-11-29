@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0](https://github.com/thiagocoutinhor/pf2-action-icons/compare/1.1.5...1.2.0) (2026-11-29)
+
+
+### Features
+
+* add passive icon ([24d603e](https://github.com/thiagocoutinhor/pf2-action-icons/commit/24d603ecbab41aa0646b2b4b5f75571174409cc8))
+* add passive icon ([24d603e](https://github.com/thiagocoutinhor/pf2-action-icons/commit/24d603ecbab41aa0646b2b4b5f75571174409cc8))
+
 ## [1.1.5](https://github.com/thiagocoutinhor/pf2-action-icons/compare/1.1.4...1.1.5) (2026-10-24)
 
 
