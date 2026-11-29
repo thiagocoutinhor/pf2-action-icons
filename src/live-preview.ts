@@ -1,4 +1,4 @@
-import Pf2Actions, { PF2_CLASS, ACTION_STRINGS } from "./main"
+import type Pf2Actions from "./main"
 import {
     PluginValue,
     EditorView,
@@ -11,10 +11,12 @@ import {
 import { RangeSetBuilder } from '@codemirror/state'
 import { syntaxTree } from "@codemirror/language";
 import { editorLivePreviewField } from "obsidian";
+import { PF2_CLASS, buildActionReplacements } from "./constants";
 
 class Pf2ActionWidget extends WidgetType {
     constructor(
-        public actionText: string
+        public actionText: string,
+        public actionLabel: string
     ) { super() }
 
     eq(other: Pf2ActionWidget): boolean {
@@ -25,6 +27,7 @@ class Pf2ActionWidget extends WidgetType {
         const span = document.createElement('span')
         span.innerText = this.actionText
         span.classList.add(PF2_CLASS)
+        span.setAttribute('aria-label', this.actionLabel)
         return span
     }
 }
@@ -45,16 +48,13 @@ export function pf2ActionsLivePlugin(plugin: Pf2Actions) {
             }
 
             private buildDecorations(view: EditorView) {
-                // Only for live preview
                 if (!view.state.field(editorLivePreviewField)) {
                     return Decoration.none
                 }
 
-                // Build the decorations
                 const builder = new RangeSetBuilder<Decoration>();
 
-                // List the replacements to be used
-                const replacements = plugin.actionReplacements()
+                const replacements = buildActionReplacements(plugin.settings)
 
                 for (const {from, to} of view.visibleRanges) {
                     syntaxTree(view.state).iterate({
@@ -75,7 +75,7 @@ export function pf2ActionsLivePlugin(plugin: Pf2Actions) {
                                         node.from,
                                         node.to,
                                         Decoration.replace({
-                                            widget: new Pf2ActionWidget(replacement.actionText),
+                                            widget: new Pf2ActionWidget(replacement.actionText, replacement.label),
                                             inclusive: false,
                                             block: false
                                         })

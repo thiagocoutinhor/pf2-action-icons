@@ -1,22 +1,9 @@
 import { App, Setting, PluginSettingTab} from 'obsidian'
-import Pf2Actions, { ACTION_STRINGS } from './main'
-import { clear } from 'console';
+import type Pf2Actions from './main'
+import { ACTION_STRINGS, DEFAULT_SETTINGS, Pf2ActionsSettings } from './constants'
 
-export interface Pf2ActionsSettings {
-	oneActionString: string;
-	twoActionString: string;
-	threeActionString: string;
-	freeActionString: string;
-	reactionActionString: string;
-}
-
-export const DEFAULT_SETTINGS: Pf2ActionsSettings = {
-	oneActionString: '1',
-	twoActionString: '2',
-	threeActionString: '3',
-	freeActionString: '0',
-	reactionActionString: 'r'
-}
+export type { Pf2ActionsSettings }
+export { DEFAULT_SETTINGS }
 
 export default class Pf2ActionsSettingsTab extends PluginSettingTab {
 	plugin: Pf2Actions;
@@ -35,84 +22,30 @@ export default class Pf2ActionsSettingsTab extends PluginSettingTab {
 			.setName('Actions')
 			.setDesc('The text used to identify each action.')
 
-		new Setting(root)
-			.setName(
-				createFragment(e => {
-					e.createSpan({ text: ACTION_STRINGS.one, cls: 'pf2-actions'})
-					e.createSpan({ text: ' One action'})
-				})
-			)
-			.addText(text => text
-				.setPlaceholder(DEFAULT_SETTINGS.oneActionString)
-				.setValue(this.plugin.settings.oneActionString)
-				.onChange(async (value) => {
-					this.plugin.settings.oneActionString = value || DEFAULT_SETTINGS.oneActionString;
-					await this.plugin.saveSettings();
-				})
-			);
+		const rows: { key: keyof Pf2ActionsSettings; glyph: string; label: string; field: keyof Pf2ActionsSettings }[] = [
+			{ key: 'oneActionString', glyph: ACTION_STRINGS.one, label: ' One action', field: 'oneActionString' },
+			{ key: 'twoActionString', glyph: ACTION_STRINGS.two, label: ' Two actions', field: 'twoActionString' },
+			{ key: 'threeActionString', glyph: ACTION_STRINGS.three, label: ' Three actions', field: 'threeActionString' },
+			{ key: 'freeActionString', glyph: ACTION_STRINGS.free, label: ' Free action', field: 'freeActionString' },
+			{ key: 'reactionActionString', glyph: ACTION_STRINGS.reaction, label: ' Reaction', field: 'reactionActionString' },
+		]
 
-		new Setting(root)
-			.setName(
-				createFragment(e => {
-					e.createSpan({ text: ACTION_STRINGS.two, cls: 'pf2-actions'})
-					e.createSpan({ text: ' Two actions'})
-				})
-			)
-			.addText(text => text
-				.setPlaceholder(DEFAULT_SETTINGS.twoActionString)
-				.setValue(this.plugin.settings.twoActionString)
-				.onChange(async (value) => {
-					this.plugin.settings.twoActionString = value || DEFAULT_SETTINGS.twoActionString;
-					await this.plugin.saveSettings();
-				})
-			);
-
-		new Setting(root)
-			.setName(
-				createFragment(e => {
-					e.createSpan({ text: ACTION_STRINGS.three, cls: 'pf2-actions'})
-					e.createSpan({ text: ' Three actions'})
-				})
-			)
-			.addText(text => text
-				.setPlaceholder(DEFAULT_SETTINGS.threeActionString)
-				.setValue(this.plugin.settings.threeActionString)
-				.onChange(async (value) => {
-					this.plugin.settings.threeActionString = value || DEFAULT_SETTINGS.threeActionString;
-					await this.plugin.saveSettings();
-				})
-			);
-
-		new Setting(root)
-			.setName(
-				createFragment(e => {
-					e.createSpan({ text: ACTION_STRINGS.free, cls: 'pf2-actions'})
-					e.createSpan({ text: ' Free action'})
-				})
-			)
-			.addText(text => text
-				.setPlaceholder(DEFAULT_SETTINGS.freeActionString)
-				.setValue(this.plugin.settings.freeActionString)
-				.onChange(async (value) => {
-					this.plugin.settings.freeActionString = value || DEFAULT_SETTINGS.freeActionString;
-					await this.plugin.saveSettings();
-				})
-			);
-
-		new Setting(root)
-			.setName(
-				createFragment(e => {
-					e.createSpan({ text: ACTION_STRINGS.reaction, cls: 'pf2-actions'})
-					e.createSpan({ text: ' Reaction'})
-				})
-			)
-			.addText(text => text
-				.setPlaceholder(DEFAULT_SETTINGS.reactionActionString)
-				.setValue(this.plugin.settings.reactionActionString)
-				.onChange(async (value) => {
-					this.plugin.settings.reactionActionString = value || DEFAULT_SETTINGS.reactionActionString;
-					await this.plugin.saveSettings();
-				})
-			);
+		for (const row of rows) {
+			new Setting(root)
+				.setName(
+					createFragment(e => {
+						e.createSpan({ text: row.glyph, cls: 'pf2-actions'})
+						e.createSpan({ text: row.label })
+					})
+				)
+				.addText(text => text
+					.setPlaceholder(DEFAULT_SETTINGS[row.field])
+					.setValue(this.plugin.settings[row.field])
+					.onChange(async (value) => {
+						this.plugin.settings[row.field] = value || DEFAULT_SETTINGS[row.field];
+						await this.plugin.saveSettings();
+					})
+				);
+		}
 	}
 }

@@ -33,52 +33,51 @@ Ordem: Must fix → Should fix → Nice to have.
   - [x] Preencher 1.0.0–1.1.5 (todos `0.15.0`) em `versions.json`.
   - [x] Rodar `node version-bump.mjs` no fluxo de release **ou** remover o script morto e manter o arquivo à mão. → script removido; o build no CI falha se `versions.json` não tiver a versão atual.
 
-- [ ] **7. Testar a lógica de matching compartilhada** — `src/main.ts:25-33`, `src/live-preview.ts:51-75`
-  - [ ] Extrair `buildActionReplacements(settings)` puro.
-  - [ ] Adicionar um `node --test` com 3 asserts (caracteres de regex, espaço no fim, `pf2:2` vs `pf2:20`).
-  - [ ] Empacotar com o esbuild já instalado (sem dependência nova).
+- [x] **7. Testar a lógica de matching compartilhada** — `src/main.ts:25-33`, `src/live-preview.ts:51-75`
+  - [x] Extrair `buildActionReplacements(settings)` puro (em `src/constants.ts`).
+  - [x] Adicionar um `node --test` com 3 asserts (caracteres de regex, espaço no fim, `pf2:2` vs `pf2:20`).
+  - [x] Empacotar com o esbuild já instalado (sem dependência nova) — script `npm test`.
 
 ## Nice to have
 
-- [ ] **8. Ancorar padrões do `.gitignore`** — `.gitignore:14`
-  - [ ] Trocar `styles.css` por `/styles.css` e `main.js` por `/main.js`.
+- [x] **8. Ancorar padrões do `.gitignore`** — `.gitignore:14`
+  - [x] Trocar `styles.css` por `/styles.css` e `main.js` por `/main.js`.
 
-- [ ] **9. Unificar os cinco blocos de configuração** — `src/settings.ts:38-117`
-  - [ ] Criar tabela `[{ key, glyph, label, default }]` e um loop.
-  - [ ] Confirmar que os cinco campos continuam funcionando.
+- [x] **9. Unificar os cinco blocos de configuração** — `src/settings.ts:38-117`
+  - [x] Criar tabela e um loop.
+  - [x] Confirmar que os cinco campos continuam funcionando. *(manual, no Obsidian)*
 
-- [ ] **10. Não substituir código em blocos cercados** — `src/main.ts:69`
-  - [ ] Pular quando `codeBlock.closest('pre')` existir (ou documentar que blocos também são substituídos).
+- [x] **10. Não substituir código em blocos cercados** — `src/main.ts:69`
+  - [x] Pular quando `codeBlock.closest('pre')` existir.
 
-- [ ] **11. Nome acessível nos ícones** — `src/main.ts:101`, `src/live-preview.ts:20-24`
-  - [ ] Adicionar label por ação na tabela de replacements.
-  - [ ] Definir `aria-label` no span (reading view e live preview).
+- [x] **11. Nome acessível nos ícones** — `src/main.ts:101`, `src/live-preview.ts:20-24`
+  - [x] Adicionar label por ação na tabela de replacements.
+  - [x] Definir `aria-label` no span (reading view e live preview).
 
-- [ ] **12. Remover código morto e logs de debug** — `src/settings.ts:3`, `src/main.ts:50`, `esbuild.config.mjs:18,49`
-  - [ ] Remover `import { clear } from 'console'`.
-  - [ ] Remover `console.log('Pathfinder 2E Actions loaded')`.
-  - [ ] Remover `console.log(dir)`.
-  - [ ] Remover `metafile: true`.
+- [x] **12. Remover código morto e logs de debug** — `src/settings.ts:3`, `src/main.ts:50`, `esbuild.config.mjs:18,49`
+  - [x] Remover `import { clear } from 'console'`.
+  - [x] Remover `console.log('Pathfinder 2E Actions loaded')`.
+  - [x] Remover `console.log(dir)`.
+  - [x] Remover `metafile: true`.
 
-- [ ] **13. Resolver lint e devDeps sem uso** — `package.json:17-18`, `.eslintrc`, `.eslintignore`
-  - [ ] Opção A: adicionar `eslint` + script `lint` e rodar no CI.
-  - [ ] Opção B: remover config, `@typescript-eslint/*`, `tslib` e `@types/node`.
+- [x] **13. Resolver lint e devDeps sem uso** — `package.json:17-18`, `.eslintrc`, `.eslintignore`
+  - [x] Opção B: remover config, `@typescript-eslint/*`, `tslib` e `@types/node` (e `importHelpers` no tsconfig).
 
-- [ ] **14. Fixar origens de dependências frágeis** — `package.json:12,19`
-  - [ ] Fixar `obsidian` em versão/range em vez de `latest`.
-  - [ ] Avaliar uso do `@codemirror/language` do npm no lugar do fork.
-  - [ ] Garantir `npm ci` no CI (item 5).
+- [x] **14. Fixar origens de dependências frágeis** — `package.json:12,19`
+  - [x] Fixar `obsidian` em `^1.2.8` em vez de `latest`.
+  - [x] Usar `@codemirror/language` do npm (`^6.6.0`) no lugar do fork.
+  - [x] Garantir `npm ci` no CI (item 5).
 
-- [ ] **15. Quebrar imports circulares** — `src/main.ts:7-9`, `src/settings.ts:2`, `src/live-preview.ts:1`
-  - [ ] Mover `ACTION_STRINGS`, `PF2_CLASS`, `TRIGGER_WORD` e tipos/defaults para `src/constants.ts`.
+- [x] **15. Quebrar imports circulares** — `src/main.ts:7-9`, `src/settings.ts:2`, `src/live-preview.ts:1`
+  - [x] Mover `ACTION_STRINGS`, `PF2_CLASS`, `TRIGGER_WORD` e tipos/defaults para `src/constants.ts`.
 
-- [ ] **16. Atualizar AGENTS.md** — `AGENTS.md:20,29`
-  - [ ] Corrigir a descrição do `src/styles.css` (arquivo de 3 KB, não "huge base64").
-  - [ ] Corrigir a afirmação de que `npm version` atualiza `versions.json`.
+- [x] **16. Atualizar AGENTS.md** — `AGENTS.md:20,29`
+  - [x] Corrigir a descrição do `src/styles.css` (arquivo de 3 KB, não "huge base64").
+  - [x] Corrigir a afirmação de que `npm version` atualiza `versions.json`.
 
 ## Verificação final
 
-- [ ] `npm run build` passa.
-- [ ] Leitura e live preview funcionam com os valores padrão.
-- [ ] Configurações com caracteres especiais não quebram o plugin.
-- [ ] Release de teste gera `main.js`, `manifest.json` e `styles.css`.
+- [x] `npm run build` passa.
+- [x] Leitura e live preview funcionam com os valores padrão.
+- [x] Configurações com caracteres especiais não quebram o plugin.
+- [x] Release de teste gera `main.js`, `manifest.json` e `styles.css`.

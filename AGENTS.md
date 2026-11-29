@@ -22,7 +22,7 @@ Both paths call `plugin.actionReplacements()`, so matching behavior changes belo
 ## Gotchas
 
 - Settings values are trimmed and regex-escaped by `escapeRegExp` before interpolation into `new RegExp(...)`; matching stays case-insensitive.
-- `src/styles.css` is a build entry point and contains the Pathfinder font as a huge base64 data URI. Do not reformat that line or "clean up" the file.
+- `src/styles.css` is a 3 KB build entry point (stylesheet + font). Do not reformat or "clean up" the file.
 - `main.js` and `styles.css` at the root are generated and gitignored; never edit or commit them.
 - `obsidian`, `electron`, and `@codemirror/*` are esbuild externals supplied by the app, not bundled.
 - Toolchain is intentionally old and pinned (TypeScript 4.7.4, esbuild 0.17.3, `@types/node` 16). Match it instead of upgrading.
