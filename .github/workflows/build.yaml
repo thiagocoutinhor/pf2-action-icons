@@ -1,0 +1,28 @@
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+name: build
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18.x"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build plugin
+        run: npm run build
+
+      - name: versions.json has the current version
+        run: node -e "const p = require('./package.json'), v = require('./versions.json'); if (!(p.version in v)) { console.error('versions.json is missing ' + p.version); process.exit(1) }"

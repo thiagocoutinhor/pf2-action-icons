@@ -15,8 +15,6 @@ config()
 const prod = (process.argv[2] === "production");
 
 const dir = prod ? './' : process.env.OUTDIR
-console.log(dir)
-
 const context = await esbuild.context({
 	banner: {
 		js: banner,
@@ -45,8 +43,7 @@ const context = await esbuild.context({
 	minify: true,
 	sourcemap: prod ? false : "inline",
 	treeShaking: true,
-	outdir: dir,
-	metafile: true
+	outdir: dir
 })
 
 if (prod) {
