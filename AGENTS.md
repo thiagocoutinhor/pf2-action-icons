@@ -21,7 +21,7 @@ Both paths call `plugin.actionReplacements()`, so matching behavior changes belo
 
 ## Gotchas
 
-- Settings values are interpolated into `new RegExp(...)` without escaping; a value containing regex characters breaks matching.
+- Settings values are trimmed and regex-escaped by `escapeRegExp` before interpolation into `new RegExp(...)`; matching stays case-insensitive.
 - `src/styles.css` is a build entry point and contains the Pathfinder font as a huge base64 data URI. Do not reformat that line or "clean up" the file.
 - `main.js` and `styles.css` at the root are generated and gitignored; never edit or commit them.
 - `obsidian`, `electron`, and `@codemirror/*` are esbuild externals supplied by the app, not bundled.
